@@ -256,7 +256,7 @@
             <img src="Assets/1-index/logo-white.gif" alt="Home">
         </a>
         <div class="lang-selector-container">
-            <select class="lang-selector" onchange="setLanguage(this.value)">
+            <select class="lang-selector" onchange="changeLanguage(this.value)">
                 <option value="en">EN</option>
                 <option value="pt">PT</option>
                 <option value="fr">FR</option>
@@ -312,169 +312,247 @@
     </div>
 
     <script>
+        // Translations Dictionary including modal contents
         const translations = {
-            en: { participate: "Participate", returnBtn: "Return", knowMoreTitle: "Get to know us", modalConcept: "Concept", modalSurvey: "Survey", modalArt: "Art", modalAbout: "About Us" },
-            pt: { participate: "Participar", returnBtn: "Voltar", knowMoreTitle: "Conheça-nos", modalConcept: "Conceito", modalSurvey: "Questionário", modalArt: "Arte", modalAbout: "Sobre Nós" },
-            fr: { participate: "Participer", returnBtn: "Retour", knowMoreTitle: "Apprenez à nous connaître", modalConcept: "Concept", modalSurvey: "Sondage", modalArt: "Art", modalAbout: "À Propos de Nous" }
+            en: {
+                participate: "Participate", returnBtn: "Return", knowMoreTitle: "Get to know us", 
+                modalConcept: "Concept", modalSurvey: "Survey", modalArt: "Art", modalAbout: "About Us",
+                conceptBody: `
+                    <p>More than 7 million people each year are killed by tobacco. This industry denies full responsibility for creating products that cause death for half of its users, and diseases for many more. It compensates by offering PR crumbles, shy mea culpas and by creating new so-called ‘less harmful’ products.</p>
+                    <p>Cigarettes were broadly rejected in high income countries in the 1990s/2000s, but the industry continues to create new products to keep old and new customers addicted. It bypasses laws by selling “devices” and new nicotine based products, often to children.</p>
+                    <div class="fact-cards">
+                        <div class="fact-card"><span class="stat">7 MILLION+</span><span class="desc">people are killed by tobacco each year</span></div>
+                        <div class="fact-card"><span class="stat">$1.85 TRILLION</span><span class="desc">Global economic damage caused by smoking each year</span></div>
+                        <div class="fact-card"><span class="stat"><span style="color: var(--brand-gold);">~20%</span></span><span class="desc">of the global population are smokers.</span></div>
+                    </div>
+                    <p>Heated tobacco burners and sticks, vapes (e-cigarettes) and their pods, and nicotine pouches are industry responses aimed at generations that have rejected the habit of smoking cigarettes. But all products of the tobacco industry are designed to keep poisoning people, while keeping them addicted to the poisons.</p>
+                    <img src="Assets/2-know-more/1.2-hist.jpg" alt="Archer's Virginia">
+                    <p>Smokers are often seen as people without self-control, as inconvenient to their surroundings, likewise pitied and portrayed as edgy or risky individuals. They hold the psychological and emotional burdens of their relationship with tobacco. Smokers are strategically convinced that their addiction results from their own choices, while precise industry manipulations keep people hooked on one of the deadliest drugs in history.</p>
+                    <div class="img-centered-small"><img src="Assets/2-know-more/1.3-ns.jpg" alt="Need Smokes"></div>
+                    <p>Understanding, awareness and support, often comes from people who have suffered, directly or indirectly, from the harms caused by the tobacco industry. From people who envision a future where these products no longer ruin lives at scale.</p>
+                `,
+                surveyBody: `
+                    <p>Our goal is to make compelling artwork with your help, and this survey aims to learn about your relationship with tobacco or nicotine. We want to hear your story, whether you’re a non-smoker, casual, regular, ex-smoker or any other nicotine product user. We’ll survey widely, then fuse, combine and select stories to transform into abstract portraits. Your story will be part of an art project to be presented in the coming months.</p>
+                    <img src="Assets/2-know-more/2.1-survey.jpeg" alt="Survey Image">
+                    <p>This is a quick survey that will take you less than 5 minutes for the standard questions. Try to be broad, express your feelings and share your story, knowing that you can choose if you want to actively participate in our project, or if your contribution should remain anonymous.</p>
+                    <p>All survey participants will be kept informed of our progress and some will be invited for further interviews.</p>
+                    <p>Click on the button below and help us to fight against the tobacco industry.</p>
+                `,
+                artBody: `
+                    <img src="Assets/2-know-more/3.1-header.jpeg" alt="Art Background">
+                    <h3>"The more frightening the world becomes,<br>the more art becomes abstract"<br>Wassily Kandinsky</h3>
+                    <p>The main description of abstraction is to communicate the maximum possible using the least resources available. Bringing the viewer to an unknown environment, using their perception and imagination gives the possibility of interpretation without leaving aside the art iconography.</p>
+                    <p>Using abstraction for anonymity and as a liberating media, we ensure that participants are able to openly share their stories, feelings and quitting plans without revealing their identities. It provides an opportunity to express, without prejudice, fear of consequence and while experiencing a safe environment.</p>
+                    <p>Abstraction, as an art concept, often directly connects with famous paintings portrayed by masters such as Picasso, Miró, Kandinsky or even Calder’s kinetic mobiles. There are only a few artists working exclusively with 3D abstract art and most are focused on digital creation for physical applications, as beautifully done lately by Jesse Kanda, Wieki Somers, Stephanie Lempert and others.</p>
+                    <div class="img-centered-small">
+                        <img src="Assets/2-know-more/3.2-kandinsky.jpg" alt="Kandinsky">
+                        <span class="caption">"To the unknown voice" • 1916 • Kandinsky watercolor to Nina Andreevskaya, after falling in love with the voice on the phone, who became his wife one year later.</span>
+                    </div>
+                    <p>The first visual concept of this project comes from a digital art assignment from a university study. It consisted of creating political portraits, using multiple published pictures of these figures, and assembling them as a deformed photo collage with likeness abstraction to convey the misleading influences perpetuated by politicians.</p>
+                    <div class="img-side-by-side">
+                        <img src="Assets/2-know-more/3.3-obama.jpeg" alt="Obama Politricks">
+                        <img src="Assets/2-know-more/3.4-putin.jpeg" alt="Putin Politricks">
+                    </div>
+                    <p>This concept stayed dormant for many years, until my self taught 3D modeling and animation studies started. My passion for shapes and colors, combined with the possibility to turn them into portraits, allows me to describe a person's features, particularities and stories, while keeping the viewer intrigued by not knowing the portrayed person's full identity.</p>
+                    <p>Working with 3D modeling software provides tools that can automate the process at the cost of lack of control. I don’t use AI in art creation, but in my approach I use 3D software as a virtual studio space where I can create basic forms, manipulate, shatter these forms in multiple random shapes and assemble them back into still or animated portraits. The results of this creation are images to be printed, animated and projected.</p>
+                    <div class="img-centered-small"><img src="Assets/2-know-more/3.5-smoker.jpeg" alt="Deconstructed Portrait" style="max-width: 45%;"></div>
+                    <p>To complement and create ambiguity, we plan to use traditional paper collage mixed with sculptural depth to enrich the difference between the person affected and the tobacco industry responsible for this chain of lies and harm.</p>
+                    <p>The ambition for the first showcase is to create space and representation of people's stories and inspire compelling reactions from their audience.</p>
+                `,
+                aboutBody: `
+                    <p>We are a collective that uses art and evidence to shed light on the tobacco industry's manipulative tactics.</p>
+                    <p>Our goal is to use art to share stories about people’s relationships with tobacco, bring awareness about the heavily engineered tobacco industry schemes, and highlight the harms of tobacco and nicotine consumption.</p>
+                    <h3>• The Artist •</h3>
+                    <p>After 28 years as a heavy smoker, there were moments where a cigarette felt like my only reliable friend, when in reality it was my worst enemy. Even in happy moments, I always hid myself in my addiction, letting it dictate my choices. Alone, I’ve managed to quit many other drug addictions and now, I'm on my third attempt to quit tobacco and nicotine over the last 2 years.</p>
+                    <div class="img-centered-small"><img src="Assets/2-know-more/1.4-rossini.jpeg" alt="Rossini" style="max-width: 30%;"></div>
+                    <p>I feel the need to help other people to understand and control their cravings, and to illuminate, with necessary clarity, how this addiction is not our fault or weakness, but instead, a heavily engineered manipulation campaign by the tobacco industry. Like me, many have unique relationships with tobacco and may have the need to express these feelings without the guilt of doing so.</p>
+                    <p>This art project, with no pun intended, will open space to tell stories trapped in people's throats.</p>
+                    <h3>• The Scientist •</h3>
+                    <p>I’m a teacher, communicator and social justice advocate with an academic background in public health and infectious disease research, and a little entrepreneurship on the side ;) My goal is to create positive change in the world, and use my skills where they can be useful.</p>
+                    <div class="img-centered-small"><img src="Assets/2-know-more/3.6-oja.png" alt="Oja" style="max-width: 50%;"></div>
+                    <p>Having joined the School for Moral Ambition as a Tobacco Free Future Fellow, I’ve realised that the public health fight against the tobacco industry and its harms is far from over. With so many human deaths and disabilities each year caused by tobacco and nicotine products, big data tells us that the health challenge is still huge.</p>
+                    <p>I’m a big fan of using evidence to make decisions, but data as evidence alone doesn’t always make us understand and feel the scale of the problems we face. We’re human, after all, and moved by so many factors in making our life choices. Real stories from real people matter and art can be an impactful, captivating and generous way to share stories. So here I am, to help fight the tobacco industry with art, one story at a time!</p>
+                    <h3>• AND YOU •</h3>
+                    <p>We encourage you to participate in our survey, watch our videos on Youtube, share with others and stay in touch. If you’re interested in collaborating, please send us a message on our email <a href="mailto:bxl.proj@gmail.com" class="email-link">bxl.proj@gmail.com</a></p>
+                    <p>Thank you!</p>
+                `
+            },
+            pt: {
+                participate: "Participar", returnBtn: "Voltar", knowMoreTitle: "Conheça-nos", 
+                modalConcept: "Conceito", modalSurvey: "Questionário", modalArt: "Arte", modalAbout: "Sobre Nós",
+                conceptBody: `
+                    <p>Mais de 7 milhões de pessoas são mortas pelo tabaco todos os anos. Esta indústria nega toda a responsabilidade pela criação de produtos que causam a morte a metade dos seus utilizadores, e doenças a muitos mais. Compensa isso oferecendo migalhas de relações públicas, mea culpas tímidas e criando novos produtos chamados "menos prejudiciais".</p>
+                    <p>Os cigarros foram amplamente rejeitados nos países de rendimento elevado nas décadas de 1990/2000, mas a indústria continua a criar novos produtos para manter os antigos e novos clientes viciados. Contorna as leis vendendo "dispositivos" e novos produtos à base de nicotina, muitas vezes a crianças.</p>
+                    <div class="fact-cards">
+                        <div class="fact-card"><span class="stat">7 MILHÕES+</span><span class="desc">pessoas são mortas pelo tabaco todos os anos</span></div>
+                        <div class="fact-card"><span class="stat">$1.85 TRILIÕES</span><span class="desc">Danos económicos globais causados pelo tabagismo todos os anos</span></div>
+                        <div class="fact-card"><span class="stat"><span style="color: var(--brand-gold);">~20%</span></span><span class="desc">da população global são fumadores.</span></div>
+                    </div>
+                    <p>Os aquecedores de tabaco e os seus bastões, os vapes (cigarros eletrónicos) e os seus cartuchos, e os sacos de nicotina são respostas da indústria dirigidas a gerações que rejeitaram o hábito de fumar cigarros. Mas todos os produtos da indústria do tabaco são concebidos para continuar a envenenar as pessoas, mantendo-as viciadas nos venenos.</p>
+                    <img src="Assets/2-know-more/1.2-hist.jpg" alt="Archer's Virginia">
+                    <p>Os fumadores são frequentemente vistos como pessoas sem autocontrolo, como inconvenientes para o seu meio envolvente, e também compadecidos e retratados como indivíduos arriscados ou ousados. Carregam os fardos psicológicos e emocionais da sua relação com o tabaco. Os fumadores são estrategicamente convencidos de que o seu vício resulta das suas próprias escolhas, enquanto manipulações precisas da indústria mantêm as pessoas agarradas a uma das drogas mais mortíferas da história.</p>
+                    <div class="img-centered-small"><img src="Assets/2-know-more/1.3-ns.jpg" alt="Need Smokes"></div>
+                    <p>Compreensão, consciência e apoio vêm frequentemente de pessoas que sofreram, direta ou indiretamente, com os danos causados pela indústria do tabaco. De pessoas que vislumbram um futuro onde estes produtos já não arruínam vidas em grande escala.</p>
+                `,
+                surveyBody: `
+                    <p>O nosso objetivo é criar arte convincente com a sua ajuda, e este questionário visa conhecer a sua relação com o tabaco ou a nicotina. Queremos ouvir a sua história, quer seja não fumador, fumador casual, regular, ex-fumador ou qualquer outro utilizador de produtos de nicotina. Vamos inquirir amplamente e depois fundir, combinar e selecionar histórias para as transformar em retratos abstratos. A sua história fará parte de um projeto de arte a apresentar nos próximos meses.</p>
+                    <img src="Assets/2-know-more/2.1-survey.jpeg" alt="Survey Image">
+                    <p>Este é um questionário rápido que lhe levará menos de 5 minutos para as perguntas padrão. Tente ser abrangente, expresse os seus sentimentos e partilhe a sua história, sabendo que pode escolher se quer participar ativamente no nosso projeto, ou se a sua contribuição deve permanecer anónima.</p>
+                    <p>Todos os participantes no questionário serão mantidos informados sobre o nosso progresso e alguns serão convidados para entrevistas adicionais.</p>
+                    <p>Clique no botão abaixo e ajude-nos a lutar contra a indústria do tabaco.</p>
+                `,
+                artBody: `
+                    <img src="Assets/2-know-more/3.1-header.jpeg" alt="Art Background">
+                    <h3>"Quanto mais assustador o mundo se torna,<br>mais abstrata se torna a arte"<br>Wassily Kandinsky</h3>
+                    <p>A principal descrição da abstração é comunicar o máximo possível usando os menores recursos disponíveis. Levar o espectador a um ambiente desconhecido, usando a sua perceção e imaginação, dá a possibilidade de interpretação sem deixar de lado a iconografia da arte.</p>
+                    <p>Utilizando a abstração para o anonimato e como um meio libertador, garantimos que os participantes são capazes de partilhar abertamente as suas histórias, sentimentos e planos para deixar de fumar sem revelar as suas identidades. Proporciona uma oportunidade de expressão, sem preconceitos, medo de consequências e enquanto se experimenta um ambiente seguro.</p>
+                    <p>A abstração, como conceito artístico, liga-se frequentemente a pinturas famosas retratadas por mestres como Picasso, Miró, Kandinsky ou até mesmo os móbiles cinéticos de Calder. Há apenas alguns artistas a trabalhar exclusivamente com arte abstrata 3D e a maioria está focada na criação digital para aplicações físicas, como belamente feito ultimamente por Jesse Kanda, Wieki Somers, Stephanie Lempert e outros.</p>
+                    <div class="img-centered-small">
+                        <img src="Assets/2-know-more/3.2-kandinsky.jpg" alt="Kandinsky">
+                        <span class="caption">"Para a voz desconhecida" • 1916 • Aguarela de Kandinsky para Nina Andreevskaya, depois de se apaixonar pela voz ao telefone, que se tornou sua esposa um ano depois.</span>
+                    </div>
+                    <p>O primeiro conceito visual deste projeto vem de um trabalho de arte digital de um estudo universitário. Consistia em criar retratos políticos, usando múltiplas imagens publicadas destas figuras, e montá-las como uma colagem fotográfica deformada com abstração de semelhança para transmitir as influências enganosas perpetuadas pelos políticos.</p>
+                    <div class="img-side-by-side">
+                        <img src="Assets/2-know-more/3.3-obama.jpeg" alt="Obama Politricks">
+                        <img src="Assets/2-know-more/3.4-putin.jpeg" alt="Putin Politricks">
+                    </div>
+                    <p>Este conceito ficou adormecido durante muitos anos, até que os meus estudos autodidatas de modelação e animação 3D começaram. A minha paixão por formas e cores, combinada com a possibilidade de as transformar em retratos, permite-me descrever as características, particularidades e histórias de uma pessoa, mantendo o espectador intrigado por não conhecer a identidade completa da pessoa retratada.</p>
+                    <p>Trabalhar com software de modelação 3D fornece ferramentas que podem automatizar o processo à custa da falta de controlo. Não uso IA na criação artística, mas na minha abordagem uso software 3D como um espaço de estúdio virtual onde posso criar formas básicas, manipular, estilhaçar estas formas em múltiplas formas aleatórias e montá-las de volta em retratos estáticos ou animados. Os resultados desta criação são imagens para imprimir, animar e projetar.</p>
+                    <div class="img-centered-small"><img src="Assets/2-know-more/3.5-smoker.jpeg" alt="Deconstructed Portrait" style="max-width: 45%;"></div>
+                    <p>Para complementar e criar ambiguidade, planeamos usar colagem de papel tradicional misturada com profundidade escultural para enriquecer a diferença entre a pessoa afetada e a indústria do tabaco responsável por esta cadeia de mentiras e danos.</p>
+                    <p>A ambição para a primeira mostra é criar espaço e representação das histórias das pessoas e inspirar reações convincentes do seu público.</p>
+                `,
+                aboutBody: `
+                    <p>Somos um coletivo que usa arte e evidências para lançar luz sobre as táticas manipuladoras da indústria do tabaco.</p>
+                    <p>O nosso objetivo é usar a arte para partilhar histórias sobre as relações das pessoas com o tabaco, sensibilizar para os esquemas altamente engenhosos da indústria do tabaco e destacar os danos do consumo de tabaco e nicotina.</p>
+                    <h3>• O Artista •</h3>
+                    <p>Após 28 anos como fumador inveterado, houve momentos em que um cigarro parecia o meu único amigo fiável, quando na realidade era o meu pior inimigo. Mesmo nos momentos felizes, escondia-me sempre no meu vício, deixando que ele ditasse as minhas escolhas. Sozinho, consegui deixar muitos outros vícios de drogas e agora estou na minha terceira tentativa de deixar o tabaco e a nicotina nos últimos 2 anos.</p>
+                    <div class="img-centered-small"><img src="Assets/2-know-more/1.4-rossini.jpeg" alt="Rossini" style="max-width: 30%;"></div>
+                    <p>Sinto a necessidade de ajudar outras pessoas a compreender e controlar os seus desejos, e de iluminar, com a clareza necessária, como este vício não é culpa ou fraqueza nossa, mas sim uma campanha de manipulação altamente engenhosa por parte da indústria do tabaco. Como eu, muitos têm relações únicas com o tabaco e podem ter a necessidade de expressar estes sentimentos sem a culpa de o fazer.</p>
+                    <p>Este projeto de arte, sem trocadilhos, abrirá espaço para contar histórias presas na garganta das pessoas.</p>
+                    <h3>• O Cientista •</h3>
+                    <p>Sou professor, comunicador e defensor da justiça social com formação académica em saúde pública e investigação de doenças infecciosas, e um pouco de empreendedorismo à mistura ;) O meu objetivo é criar mudanças positivas no mundo e usar as minhas competências onde podem ser úteis.</p>
+                    <div class="img-centered-small"><img src="Assets/2-know-more/3.6-oja.png" alt="Oja" style="max-width: 50%;"></div>
+                    <p>Tendo ingressado na School for Moral Ambition como Tobacco Free Future Fellow, percebi que a luta de saúde pública contra a indústria do tabaco e os seus danos está longe de terminar. Com tantas mortes e deficiências humanas todos os anos causadas por produtos de tabaco e nicotina, os macrodados dizem-nos que o desafio de saúde ainda é enorme.</p>
+                    <p>Sou um grande fã de usar evidências para tomar decisões, mas os dados como evidência por si só nem sempre nos fazem compreender e sentir a escala dos problemas que enfrentamos. Somos humanos, afinal, e movidos por tantos fatores ao fazer as nossas escolhas de vida. Histórias reais de pessoas reais importam e a arte pode ser uma forma impactante, cativante e generosa de partilhar histórias. Por isso aqui estou eu, para ajudar a lutar contra a indústria do tabaco com arte, uma história de cada vez!</p>
+                    <h3>• E VOCÊ •</h3>
+                    <p>Encorajamo-lo a participar no nosso questionário, ver os nossos vídeos no Youtube, partilhar com outros e manter-se em contacto. Se estiver interessado em colaborar, envie-nos uma mensagem para o nosso email <a href="mailto:bxl.proj@gmail.com" class="email-link">bxl.proj@gmail.com</a></p>
+                    <p>Obrigado!</p>
+                `
+            },
+            fr: {
+                participate: "Participer", returnBtn: "Retour", knowMoreTitle: "Apprenez à nous connaître", 
+                modalConcept: "Concept", modalSurvey: "Sondage", modalArt: "Art", modalAbout: "À Propos de Nous",
+                conceptBody: `
+                    <p>Plus de 7 millions de personnes sont tuées par le tabac chaque année. Cette industrie nie toute responsabilité dans la création de produits qui causent la mort de la moitié de ses utilisateurs, et des maladies pour beaucoup plus. Elle compense en offrant des miettes de relations publiques, de timides mea culpa et en créant de nouveaux produits dits "moins nocifs".</p>
+                    <p>Les cigarettes ont été largement rejetées dans les pays à revenu élevé dans les années 1990/2000, mais l'industrie continue de créer de nouveaux produits pour maintenir les anciens et nouveaux clients dépendants. Elle contourne les lois en vendant des « dispositifs » et de nouveaux produits à base de nicotine, souvent aux enfants.</p>
+                    <div class="fact-cards">
+                        <div class="fact-card"><span class="stat">7 MILLIONS+</span><span class="desc">de personnes sont tuées par le tabac chaque année</span></div>
+                        <div class="fact-card"><span class="stat">1 850 MILLIARDS $</span><span class="desc">Dommages économiques mondiaux causés par le tabagisme chaque année</span></div>
+                        <div class="fact-card"><span class="stat"><span style="color: var(--brand-gold);">~20%</span></span><span class="desc">de la population mondiale sont des fumeurs.</span></div>
+                    </div>
+                    <p>Les chauffeurs de tabac et leurs bâtonnets, les vapes (cigarettes électroniques) et leurs capsules, et les sachets de nicotine sont des réponses de l'industrie visant les générations qui ont rejeté l'habitude de fumer des cigarettes. Mais tous les produits de l'industrie du tabac sont conçus pour continuer à empoisonner les gens, tout en les maintenant dépendants des poisons.</p>
+                    <img src="Assets/2-know-more/1.2-hist.jpg" alt="Archer's Virginia">
+                    <p>Les fumeurs sont souvent perçus comme des personnes sans maîtrise de soi, comme gênants pour leur entourage, et aussi plaints et dépeints comme des individus audacieux ou risqués. Ils portent les fardeaux psychologiques et émotionnels de leur relation avec le tabac. Les fumeurs sont stratégiquement convaincus que leur dépendance résulte de leurs propres choix, tandis que des manipulations industrielles précises maintiennent les gens accrochés à l'une des drogues les plus mortelles de l'histoire.</p>
+                    <div class="img-centered-small"><img src="Assets/2-know-more/1.3-ns.jpg" alt="Need Smokes"></div>
+                    <p>La compréhension, la sensibilisation et le soutien viennent souvent de personnes qui ont souffert, directement ou indirectement, des méfaits causés par l'industrie du tabac. De personnes qui envisagent un avenir où ces produits ne ruineront plus des vies à grande échelle.</p>
+                `,
+                surveyBody: `
+                    <p>Notre objectif est de créer une œuvre d'art convaincante avec votre aide, et ce sondage vise à en apprendre davantage sur votre relation avec le tabac ou la nicotine. Nous voulons entendre votre histoire, que vous soyez non-fumeur, fumeur occasionnel, régulier, ex-fumeur ou tout autre utilisateur de produits à la nicotine. Nous ferons un sondage approfondi, puis nous fusionnerons, combinerons et sélectionnerons des histoires pour les transformer en portraits abstraits. Votre histoire fera partie d'un projet artistique qui sera présenté dans les mois à venir.</p>
+                    <img src="Assets/2-know-more/2.1-survey.jpeg" alt="Survey Image">
+                    <p>Il s'agit d'un rapide sondage qui vous prendra moins de 5 minutes pour les questions standard. Essayez d'être large, exprimez vos sentiments et partagez votre histoire, en sachant que vous pouvez choisir si vous souhaitez participer activement à notre projet, ou si votre contribution doit rester anonyme.</p>
+                    <p>Tous les participants au sondage seront tenus informés de nos progrès et certains seront invités à des entretiens plus approfondis.</p>
+                    <p>Cliquez sur le bouton ci-dessous et aidez-nous à lutter contre l'industrie du tabac.</p>
+                `,
+                artBody: `
+                    <img src="Assets/2-know-more/3.1-header.jpeg" alt="Art Background">
+                    <h3>"Plus le monde devient effrayant,<br>plus l'art devient abstrait"<br>Wassily Kandinsky</h3>
+                    <p>La principale description de l'abstraction est de communiquer le maximum possible en utilisant le moins de ressources disponibles. Amener le spectateur dans un environnement inconnu, en utilisant sa perception et son imagination, donne la possibilité d'interprétation sans laisser de côté l'iconographie de l'art.</p>
+                    <p>En utilisant l'abstraction pour l'anonymat et comme média libérateur, nous veillons à ce que les participants puissent partager ouvertement leurs histoires, leurs sentiments et leurs projets d'arrêt sans révéler leur identité. Cela offre une opportunité d'expression, sans préjugés, sans peur des conséquences et tout en vivant un environnement sûr.</p>
+                    <p>L'abstraction, en tant que concept artistique, se connecte souvent directement à des peintures célèbres réalisées par des maîtres tels que Picasso, Miró, Kandinsky ou même les mobiles cinétiques de Calder. Il n'y a que peu d'artistes travaillant exclusivement avec l'art abstrait 3D et la plupart se concentrent sur la création numérique pour des applications physiques, comme l'ont magnifiquement fait récemment Jesse Kanda, Wieki Somers, Stephanie Lempert et d'autres.</p>
+                    <div class="img-centered-small">
+                        <img src="Assets/2-know-more/3.2-kandinsky.jpg" alt="Kandinsky">
+                        <span class="caption">"À la voix inconnue" • 1916 • Aquarelle de Kandinsky pour Nina Andreevskaya, après être tombé amoureux de la voix au téléphone, qui est devenue sa femme un an plus tard.</span>
+                    </div>
+                    <p>Le premier concept visuel de ce projet provient d'un devoir d'art numérique d'une étude universitaire. Il consistait à créer des portraits politiques, en utilisant de multiples images publiées de ces figures, et à les assembler sous forme de collage photo déformé avec une abstraction de ressemblance pour transmettre les influences trompeuses perpétuées par les politiciens.</p>
+                    <div class="img-side-by-side">
+                        <img src="Assets/2-know-more/3.3-obama.jpeg" alt="Obama Politricks">
+                        <img src="Assets/2-know-more/3.4-putin.jpeg" alt="Putin Politricks">
+                    </div>
+                    <p>Ce concept est resté dormant pendant de nombreuses années, jusqu'à ce que mes études autodidactes de modélisation et d'animation 3D commencent. Ma passion pour les formes et les couleurs, combinée à la possibilité de les transformer en portraits, me permet de décrire les traits, les particularités et les histoires d'une personne, tout en gardant le spectateur intrigué par l'ignorance de l'identité complète de la personne représentée.</p>
+                    <p>Travailler avec un logiciel de modélisation 3D fournit des outils qui peuvent automatiser le processus au prix d'un manque de contrôle. Je n'utilise pas l'IA dans la création artistique, mais dans mon approche, j'utilise le logiciel 3D comme un espace de studio virtuel où je peux créer des formes de base, les manipuler, les briser en de multiples formes aléatoires et les assembler à nouveau en portraits fixes ou animés. Les résultats de cette création sont des images à imprimer, à animer et à projeter.</p>
+                    <div class="img-centered-small"><img src="Assets/2-know-more/3.5-smoker.jpeg" alt="Deconstructed Portrait" style="max-width: 45%;"></div>
+                    <p>Pour compléter et créer une ambiguïté, nous prévoyons d'utiliser un collage de papier traditionnel mélangé à une profondeur sculpturale pour enrichir la différence entre la personne affectée et l'industrie du tabac responsable de cette chaîne de mensonges et de préjudices.</p>
+                    <p>L'ambition de la première exposition est de créer un espace et une représentation des histoires des gens et d'inspirer des réactions convaincantes de leur public.</p>
+                `,
+                aboutBody: `
+                    <p>Nous sommes un collectif qui utilise l'art et les preuves pour faire la lumière sur les tactiques manipulatrices de l'industrie du tabac.</p>
+                    <p>Notre objectif est d'utiliser l'art pour partager des histoires sur les relations des gens avec le tabac, sensibiliser aux stratagèmes hautement techniques de l'industrie du tabac et mettre en évidence les méfaits de la consommation de tabac et de nicotine.</p>
+                    <h3>• L'Artiste •</h3>
+                    <p>Après 28 ans de tabagisme intense, il y a eu des moments où une cigarette semblait être ma seule amie fiable, alors qu'en réalité elle était mon pire ennemi. Même dans les moments heureux, je me cachais toujours dans ma dépendance, la laissant dicter mes choix. Seul, j'ai réussi à arrêter de nombreuses autres toxicomanies et je suis maintenant à ma troisième tentative pour arrêter le tabac et la nicotine au cours des 2 dernières années.</p>
+                    <div class="img-centered-small"><img src="Assets/2-know-more/1.4-rossini.jpeg" alt="Rossini" style="max-width: 30%;"></div>
+                    <p>Je ressens le besoin d'aider les autres à comprendre et à contrôler leurs envies, et d'éclairer, avec la clarté nécessaire, à quel point cette dépendance n'est pas de notre faute ou une faiblesse, mais plutôt une campagne de manipulation hautement technique de l'industrie du tabac. Comme moi, beaucoup entretiennent des relations uniques avec le tabac et peuvent avoir besoin d'exprimer ces sentiments sans la culpabilité de le faire.</p>
+                    <p>Ce projet artistique, sans jeu de mots, ouvrira un espace pour raconter des histoires coincées dans la gorge des gens.</p>
+                    <h3>• Le Scientifique •</h3>
+                    <p>Je suis enseignant, communicateur et défenseur de la justice sociale avec une formation universitaire en santé publique et en recherche sur les maladies infectieuses, et un peu d'entrepreneuriat à côté ;) Mon objectif est de créer un changement positif dans le monde et d'utiliser mes compétences là où elles peuvent être utiles.</p>
+                    <div class="img-centered-small"><img src="Assets/2-know-more/3.6-oja.png" alt="Oja" style="max-width: 50%;"></div>
+                    <p>Ayant rejoint la School for Moral Ambition en tant que Tobacco Free Future Fellow, j'ai réalisé que la lutte de santé publique contre l'industrie du tabac et ses méfaits est loin d'être terminée. Avec tant de décès et d'invalidités humaines chaque année causés par les produits du tabac et de la nicotine, les mégadonnées nous disent que le défi de santé est encore énorme.</p>
+                    <p>Je suis un grand partisan de l'utilisation de preuves pour prendre des décisions, mais les données en tant que preuves seules ne nous font pas toujours comprendre et ressentir l'ampleur des problèmes auxquels nous sommes confrontés. Nous sommes humains, après tout, et mus par tant de facteurs dans nos choix de vie. Les vraies histoires de vraies personnes comptent et l'art peut être un moyen percutant, captivant et généreux de partager des histoires. Me voici donc, pour aider à lutter contre l'industrie du tabac avec l'art, une histoire à la fois !</p>
+                    <h3>• ET VOUS •</h3>
+                    <p>Nous vous encourageons à participer à notre sondage, à regarder nos vidéos sur Youtube, à partager avec d'autres et à rester en contact. Si vous êtes intéressé par une collaboration, envoyez-nous un message sur notre email <a href="mailto:bxl.proj@gmail.com" class="email-link">bxl.proj@gmail.com</a></p>
+                    <p>Merci !</p>
+                `
+            }
         };
+
+        let activeModalKey = null;
 
         function setLanguage(lang) {
             localStorage.setItem('selectedLanguage', lang);
+            
+            // Update elements with data-i18n
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
                 if (translations[lang] && translations[lang][key]) {
                     el.innerHTML = translations[lang][key];
                 }
             });
+
+            // Update dropdown
             const selectors = document.querySelectorAll('.lang-selector');
             selectors.forEach(sel => sel.value = lang);
+
+            // Refresh modal content if one is open
+            if (activeModalKey) {
+                openModal(activeModalKey, true);
+            }
+        }
+
+        function changeLanguage(lang) {
+            setLanguage(lang);
         }
 
         function initLanguage() {
             const savedLang = localStorage.getItem('selectedLanguage') || 'en';
-            const selectors = document.querySelectorAll('.lang-selector');
-            selectors.forEach(sel => sel.value = savedLang);
             setLanguage(savedLang);
         }
 
         document.addEventListener('DOMContentLoaded', initLanguage);
-    </script>
 
-    <script>
-        const content = {
-            concept: {
-                title: "Concept",
-                body: `
-                    <p>More than 7 million people each year are killed by tobacco. This industry denies full responsibility for creating products that cause death for half of its users, and diseases for many more. It compensates by offering PR crumbles, shy mea culpas and by creating new so-called ‘less harmful’ products.</p>
-                    
-                    <p>Cigarettes were broadly rejected in high income countries in the 1990s/2000s, but the industry continues to create new products to keep old and new customers addicted. It bypasses laws by selling “devices” and new nicotine based products, often to children.</p>
-                    
-                    <div class="fact-cards">
-                        <div class="fact-card">
-                            <span class="stat">7 MILLION+</span>
-                            <span class="desc">people are killed by tobacco each year</span>
-                        </div>
-                        <div class="fact-card">
-                            <span class="stat">$1.85 TRILLION</span>
-                            <span class="desc">Global economic damage caused by smoking each year</span>
-                        </div>
-                        <div class="fact-card">
-                            <span class="stat"><span style="color: var(--brand-gold);">~20%</span></span>
-                            <span class="desc">of the global population are smokers.</span>
-                        </div>
-                    </div>
-                    
-                    <p>Heated tobacco burners and sticks, vapes (e-cigarettes) and their pods, and nicotine pouches are industry responses aimed at generations that have rejected the habit of smoking cigarettes. But all products of the tobacco industry are designed to keep poisoning people, while keeping them addicted to the poisons.</p>
-                    
-                    <img src="Assets/2-know-more/1.2-hist.jpg" alt="Archer's Virginia">
-                    
-                    <p>Smokers are often seen as people without self-control, as inconvenient to their surroundings, likewise pitied and portrayed as edgy or risky individuals. They hold the psychological and emotional burdens of their relationship with tobacco. Smokers are strategically convinced that their addiction results from their own choices, while precise industry manipulations keep people hooked on one of the deadliest drugs in history.</p>
-                    
-                    <div class="img-centered-small">
-                        <img src="Assets/2-know-more/1.3-ns.jpg" alt="Need Smokes">
-                    </div>
-                    
-                    <p>Understanding, awareness and support, often comes from people who have suffered, directly or indirectly, from the harms caused by the tobacco industry. From people who envision a future where these products no longer ruin lives at scale.</p>
-                `
-            },
-            survey: {
-                title: "Survey",
-                body: `
-                    <p>Our goal is to make compelling artwork with your help, and this survey aims to learn about your relationship with tobacco or nicotine. We want to hear your story, whether you’re a non-smoker, casual, regular, ex-smoker or any other nicotine product user. We’ll survey widely, then fuse, combine and select stories to transform into abstract portraits. Your story will be part of an art project to be presented in the coming months.</p>
-                    
-                    <img src="Assets/2-know-more/2.1-survey.jpeg" alt="Survey Image">
-                    
-                    <p>This is a quick survey that will take you less than 5 minutes for the standard questions. Try to be broad, express your feelings and share your story, knowing that you can choose if you want to actively participate in our project, or if your contribution should remain anonymous.</p>
-                    
-                    <p>All survey participants will be kept informed of our progress and some will be invited for further interviews.</p>
-                    
-                    <p>Click on the button below and help us to fight against the tobacco industry.</p>
-                `
-            },
-            art: {
-                title: "Art",
-                body: `
-                    <img src="Assets/2-know-more/3.1-header.jpeg" alt="Art Background">
-                    
-                    <h3>"The more frightening the world becomes,<br>the more art becomes abstract"<br>Wassily Kandinsky</h3>
-                    
-                    <p>The main description of abstraction is to communicate the maximum possible using the least resources available. Bringing the viewer to an unknown environment, using their perception and imagination gives the possibility of interpretation without leaving aside the art iconography.</p>
-                    
-                    <p>Using abstraction for anonymity and as a liberating media, we ensure that participants are able to openly share their stories, feelings and quitting plans without revealing their identities. It provides an opportunity to express, without prejudice, fear of consequence and while experiencing a safe environment.</p>
-                    
-                    <p>Abstraction, as an art concept, often directly connects with famous paintings portrayed by masters such as Picasso, Miró, Kandinsky or even Calder’s kinetic mobiles. There are only a few artists working exclusively with 3D abstract art and most are focused on digital creation for physical applications, as beautifully done lately by Jesse Kanda, Wieki Somers, Stephanie Lempert and others.</p>
-                    
-                    <div class="img-centered-small">
-                        <img src="Assets/2-know-more/3.2-kandinsky.jpg" alt="Kandinsky">
-                        <span class="caption">"To the unknown voice" • 1916 • Kandinsky watercolor to Nina Andreevskaya, after falling in love with the voice on the phone, who became his wife one year later.</span>
-                    </div>
-                    
-                    <p>The first visual concept of this project comes from a digital art assignment from a university study. It consisted of creating political portraits, using multiple published pictures of these figures, and assembling them as a deformed photo collage with likeness abstraction to convey the misleading influences perpetuated by politicians.</p>
-                    
-                    <div class="img-side-by-side">
-                        <img src="Assets/2-know-more/3.3-obama.jpeg" alt="Obama Politricks">
-                        <img src="Assets/2-know-more/3.4-putin.jpeg" alt="Putin Politricks">
-                    </div>
-                    
-                    <p>This concept stayed dormant for many years, until my self taught 3D modeling and animation studies started. My passion for shapes and colors, combined with the possibility to turn them into portraits, allows me to describe a person's features, particularities and stories, while keeping the viewer intrigued by not knowing the portrayed person's full identity.</p>
-                    
-                    <p>Working with 3D modeling software provides tools that can automate the process at the cost of lack of control. I don’t use AI in art creation, but in my approach I use 3D software as a virtual studio space where I can create basic forms, manipulate, shatter these forms in multiple random shapes and assemble them back into still or animated portraits. The results of this creation are images to be printed, animated and projected.</p>
-                    
-                    <div class="img-centered-small">
-                        <img src="Assets/2-know-more/3.5-smoker.jpeg" alt="Deconstructed Portrait" style="max-width: 45%;">
-                    </div>
-                    
-                    <p>To complement and create ambiguity, we plan to use traditional paper collage mixed with sculptural depth to enrich the difference between the person affected and the tobacco industry responsible for this chain of lies and harm.</p>
-                    
-                    <p>The ambition for the first showcase is to create space and representation of people's stories and inspire compelling reactions from their audience.</p>
-                `
-            },
-            about: {
-                title: "About Us",
-                body: `
-                    <p>We are a collective that uses art and evidence to shed light on the tobacco industry's manipulative tactics.</p>
-                    
-                    <p>Our goal is to use art to share stories about people’s relationships with tobacco, bring awareness about the heavily engineered tobacco industry schemes, and highlight the harms of tobacco and nicotine consumption.</p>
-                    
-                    <h3>• The Artist •</h3>
-                    
-                    <p>After 28 years as a heavy smoker, there were moments where a cigarette felt like my only reliable friend, when in reality it was my worst enemy. Even in happy moments, I always hid myself in my addiction, letting it dictate my choices. Alone, I’ve managed to quit many other drug addictions and now, I'm on my third attempt to quit tobacco and nicotine over the last 2 years.</p>
-                    
-                    <div class="img-centered-small">
-                        <img src="Assets/2-know-more/1.4-rossini.jpeg" alt="Rossini" style="max-width: 30%;">
-                    </div>
-                    
-                    <p>I feel the need to help other people to understand and control their cravings, and to illuminate, with necessary clarity, how this addiction is not our fault or weakness, but instead, a heavily engineered manipulation campaign by the tobacco industry. Like me, many have unique relationships with tobacco and may have the need to express these feelings without the guilt of doing so.</p>
-                    
-                    <p>This art project, with no pun intended, will open space to tell stories trapped in people's throats.</p>
-                    
-                    <h3>• The Scientist •</h3>
-                    
-                    <p>I’m a teacher, communicator and social justice advocate with an academic background in public health and infectious disease research, and a little entrepreneurship on the side ;) My goal is to create positive change in the world, and use my skills where they can be useful.</p>
-                    
-                    <div class="img-centered-small">
-                        <img src="Assets/2-know-more/3.6-oja.png" alt="Oja" style="max-width: 50%;">
-                    </div>
-                    
-                    <p>Having joined the School for Moral Ambition as a Tobacco Free Future Fellow, I’ve realised that the public health fight against the tobacco industry and its harms is far from over. With so many human deaths and disabilities each year caused by tobacco and nicotine products, big data tells us that the health challenge is still huge.</p>
-                    
-                    <p>I’m a big fan of using evidence to make decisions, but data as evidence alone doesn’t always make us understand and feel the scale of the problems we face. We’re human, after all, and moved by so many factors in making our life choices. Real stories from real people matter and art can be an impactful, captivating and generous way to share stories. So here I am, to help fight the tobacco industry with art, one story at a time!</p>
-                    
-                    <h3>• AND YOU •</h3>
-                    
-                    <p>We encourage you to participate in our survey, watch our videos on Youtube, share with others and stay in touch. If you’re interested in collaborating, please send us a message on our email <a href="mailto:bxl.proj@gmail.com" class="email-link">bxl.proj@gmail.com</a></p>
-                    
-                    <p>Thank you!</p>
-                `
-            }
-        };
-
-        function openModal(key) {
-            const data = content[key];
-            if (!data) return;
+        function openModal(key, isRefresh = false) {
+            activeModalKey = key;
+            const lang = localStorage.getItem('selectedLanguage') || 'en';
             
-            document.getElementById('modalTitle').innerText = data.title;
-            document.getElementById('modalBody').innerHTML = data.body;
+            let titleKey = '';
+            let bodyKey = '';
+            
+            if (key === 'concept') { titleKey = 'modalConcept'; bodyKey = 'conceptBody'; }
+            else if (key === 'survey') { titleKey = 'modalSurvey'; bodyKey = 'surveyBody'; }
+            else if (key === 'art') { titleKey = 'modalArt'; bodyKey = 'artBody'; }
+            else if (key === 'about') { titleKey = 'modalAbout'; bodyKey = 'aboutBody'; }
+            
+            document.getElementById('modalTitle').innerText = translations[lang][titleKey];
+            document.getElementById('modalBody').innerHTML = translations[lang][bodyKey];
             
             const participateBtn = document.getElementById('modalParticipateBtn');
             if (key === 'survey') {
@@ -483,14 +561,16 @@
                 participateBtn.style.display = 'none';
             }
             
-            document.getElementById('imageModal').classList.add('active');
-            document.getElementById('topBar').classList.add('expanded');
-            document.body.classList.add('modal-open'); 
-            
-            document.getElementById('imageModal').scrollTop = 0;
+            if (!isRefresh) {
+                document.getElementById('imageModal').classList.add('active');
+                document.getElementById('topBar').classList.add('expanded');
+                document.body.classList.add('modal-open'); 
+                document.getElementById('imageModal').scrollTop = 0;
+            }
         }
 
         function closeModal() {
+            activeModalKey = null;
             document.getElementById('imageModal').classList.remove('active');
             document.getElementById('topBar').classList.remove('expanded');
             document.body.classList.remove('modal-open'); 
