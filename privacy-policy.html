@@ -161,6 +161,30 @@
         }
         .social-link:hover { color: var(--brand-gold); }
         .social-icon { width: 16px; height: 16px; fill: currentColor; }
+
+        /* Language Selector */
+        .lang-selector-container {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .lang-selector {
+            background: transparent;
+            color: var(--text-light);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            cursor: pointer;
+            outline: none;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        .lang-selector option { background: #000; color: #fff; }
     </style>
 </head>
 <body>
@@ -169,11 +193,18 @@
         <a href="index.html" class="home-btn">
             <img src="Assets/1-index/logo-white.gif" alt="Home">
         </a>
+        <div class="lang-selector-container">
+            <select class="lang-selector" onchange="setLanguage(this.value)">
+                <option value="en">EN</option>
+                <option value="pt">PT</option>
+                <option value="fr">FR</option>
+            </select>
+        </div>
     </div>
 
     <div class="content-wrapper">
         <div class="text-container">
-            <h1>Privacy Policy & GDPR</h1>
+            <h1 data-i18n="privacyTitle">Privacy Policy & GDPR</h1>
             <div class="legal-content">
                 <p>We are a collective that uses art and evidence to shed light on the tobacco industry's manipulative tactics. We respect your privacy and are committed to protecting your personal data.</p>
 
@@ -212,8 +243,8 @@
             </div>
 
             <div class="modal-footer">
-                <a href="survey.html" class="modal-btn btn-primary">Participate</a>
-                <a href="index.html" class="modal-btn btn-outline">Return</a>
+                <a href="survey.html" class="modal-btn btn-primary" data-i18n="participate">Participate</a>
+                <a href="index.html" class="modal-btn btn-outline" data-i18n="returnBtn">Return</a>
             </div>
         </div>
     </div>
@@ -226,6 +257,41 @@
             @bf-we
         </a>
     </div>
+
+    <script>
+        const translations = {
+            en: {
+                participate: "Participate", returnBtn: "Return", privacyTitle: "Privacy Policy & GDPR"
+            },
+            pt: {
+                participate: "Participar", returnBtn: "Voltar", privacyTitle: "Política de Privacidade e RGPD"
+            },
+            fr: {
+                participate: "Participer", returnBtn: "Retour", privacyTitle: "Politique de Confidentialité et RGPD"
+            }
+        };
+
+        function setLanguage(lang) {
+            localStorage.setItem('selectedLanguage', lang);
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+            const selectors = document.querySelectorAll('.lang-selector');
+            selectors.forEach(sel => sel.value = lang);
+        }
+
+        function initLanguage() {
+            const savedLang = localStorage.getItem('selectedLanguage') || 'en';
+            const selectors = document.querySelectorAll('.lang-selector');
+            selectors.forEach(sel => sel.value = savedLang);
+            setLanguage(savedLang);
+        }
+
+        document.addEventListener('DOMContentLoaded', initLanguage);
+    </script>
 
 </body>
 </html>
