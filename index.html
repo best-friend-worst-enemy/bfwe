@@ -34,6 +34,7 @@
             font-family: var(--font-body);
         }
 
+        /* Cookie Banner */
         #cookie-banner {
             position: fixed;
             bottom: 0; left: 0;
@@ -239,31 +240,6 @@
         .social-link:hover { color: var(--brand-gold); }
         .social-icon { width: 16px; height: 16px; fill: currentColor; }
 
-        /* Language Selector */
-        .lang-selector-container {
-            position: fixed;
-            right: 5%;
-            top: 30px;
-            z-index: 100;
-        }
-
-        .lang-selector {
-            background: rgba(5, 5, 5, 0.5);
-            color: var(--text-light);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 5px 10px;
-            border-radius: 4px;
-            font-family: var(--font-body);
-            font-size: 0.85rem;
-            cursor: pointer;
-            outline: none;
-            appearance: none;
-            -webkit-appearance: none;
-            backdrop-filter: blur(8px);
-        }
-
-        .lang-selector option { background: #000; color: #fff; }
-
         @media (max-width: 768px) {
             .hero .dela-text { font-size: 0.9rem; }
             .hero .sono-text { font-size: 0.8rem; }
@@ -274,19 +250,11 @@
 </head>
 <body>
 
-    <div class="lang-selector-container">
-        <select class="lang-selector" onchange="setLanguage(this.value)">
-            <option value="en">EN</option>
-            <option value="pt">PT</option>
-            <option value="fr">FR</option>
-        </select>
-    </div>
-
     <div id="cookie-banner">
-        <p><span data-i18n="cookieBannerText">We use cookies to analyze website traffic and optimize your experience. By accepting, you consent to our use of data as described in our</span> <a href="privacy-policy.html" data-i18n="cookiePrivacyLink">Privacy Policy</a>.</p>
+        <p>We use cookies to analyze website traffic and optimize your experience. By accepting, you consent to our use of data as described in our <a href="privacy-policy.html">Privacy Policy</a>.</p>
         <div class="cookie-btns">
-            <button class="btn-cookie btn-refuse" onclick="handleCookies(false)" data-i18n="cookieRefuse">Refuse</button>
-            <button class="btn-cookie btn-accept" onclick="handleCookies(true)" data-i18n="cookieAccept">Accept</button>
+            <button class="btn-cookie btn-refuse" onclick="handleCookies(false)">Refuse</button>
+            <button class="btn-cookie btn-accept" onclick="handleCookies(true)">Accept</button>
         </div>
     </div>
 
@@ -300,13 +268,13 @@
         </a>
         
         <div class="text-content">
-            <p class="dela-text" data-i18n="indexDelaText">THE TOBACCO INDUSTRY GREW FROM THE DIRTIEST ROOTS: APPROPRIATION, COLONIZATION, LOOTING, SLAVERY, EXPLOITATION, MONOPOLY, MANIPULATION AND CONTINUOUS LIES.</p>
-            <p class="sono-text" data-i18n="indexSonoText">Help us to make art and raise awareness about this evil business by sharing your story.</p>
+            <p class="dela-text">THE TOBACCO INDUSTRY GREW FROM THE DIRTIEST ROOTS: APPROPRIATION, COLONIZATION, LOOTING, SLAVERY, EXPLOITATION, MONOPOLY, MANIPULATION AND CONTINUOUS LIES.</p>
+            <p class="sono-text">Help us to make art and raise awareness about this evil business by sharing your story.</p>
         </div>
         
         <div class="button-group">
-            <a href="survey.html" class="btn btn-primary" data-i18n="participate">Participate</a>
-            <a href="know-more.html" class="btn btn-secondary" data-i18n="knowMore">Know More</a>
+            <a href="survey.html" class="btn btn-primary">Participate</a>
+            <a href="know-more.html" class="btn btn-secondary">Know More</a>
         </div>
     </header>
 
@@ -320,105 +288,6 @@
     </div>
 
     <script>
-        const translations = {
-            en: {
-                participate: "Participate", knowMore: "Know More", returnHome: "Return to Home", returnBtn: "Return", nextBtn: "Next", submitBtn: "Submit", startBtn: "Start", choosePictures: "Choose pictures",
-                indexDelaText: "THE TOBACCO INDUSTRY GREW FROM THE DIRTIEST ROOTS: APPROPRIATION, COLONIZATION, LOOTING, SLAVERY, EXPLOITATION, MONOPOLY, MANIPULATION AND CONTINUOUS LIES.",
-                indexSonoText: "Help us to make art and raise awareness about this evil business by sharing your story.",
-                cookieBannerText: "We use cookies to analyze website traffic and optimize your experience. By accepting, you consent to our use of data as described in our", cookiePrivacyLink: "Privacy Policy", cookieRefuse: "Refuse", cookieAccept: "Accept",
-                privacyTitle: "Privacy Policy & GDPR",
-                surveySlide1: "We want to understand your relationship with tobacco or nicotine. Share your most interesting story to inspire our art creation. For example, tell us about your first time smoking, a memory connected with tobacco or nicotine, or even a message for a person you love.",
-                surveySlide2: "This quick survey that will take you less than 5 minutes for the standard questions, but we encourage you to take your time and share feelings that will inspire us. All survey participants will be kept informed about our progress and some will be invited for further interviews.",
-                surveySlide3: "At the end of this survey, you will have the choice to actively participate on our project or remain anonymous. All shared information will be protected by GDPR legislation. Know more on our privacy policy", privacyPageWord: "page",
-                q1Label: "Feel free to share your story:", q1Sub: "You can share some pictures to enrich your story.", q1Placeholder: "Write here",
-                q2Label: "Would you like to remain anonymous or actively participate in our art project?", q2Opt1: "Actively participate", q2Opt2: "Remain anonymous",
-                q3Label: "Please tell us about your smoking or nicotine habits and your quitting plan, if any.",
-                q4Label: "Even if you chose to keep your story anonymous, we would like to get to know you better. Tell us a bit about yourself:", q4Sub: "What is your relationship with tobacco or nicotine products?", q4Opt0: "Select an option", q4Opt1: "Smoker", q4Opt2: "Non-Smoker", q4Opt3: "Ex-Smoker", q4Opt4: "Nicotine",
-                q5Label: "Which of these products have you experimented with?", q5Opt1: "Regular Cigarettes", q5Opt2: "Rolled Tobacco", q5Opt3: "Vapes (e-cigarettes)", q5Opt4: "Heated Tobacco Sticks", q5Opt5: "Nicotine Pouches", q5Opt6: "Other", q5OtherPlaceholder: "Please specify",
-                q6Label: "At what age did you start?", q6Min: "under 10", q6Max: "66+",
-                q7Label: "Which of these people are smokers in your circle?", q7Opt1: "Mother", q7Opt2: "Father", q7Opt3: "Daughter/Son", q7Opt4: "Siblings", q7Opt5: "Partner", q7Opt6: "Friends", q7Opt7: "Nobody",
-                q8Label: "How strong is your craving when you wake up?", q8Min: "None", q8Max: "Very strong",
-                q9LabelGender: "Gender", q9Gender0: "Select your gender", q9Gender1: "Female", q9Gender2: "Male", q9Gender3: "Non-binary", q9LabelAge: "Age", q9AgeMin: "under 16", q9AgeMax: "66+",
-                q10Label: "Who are you?", q10PlaceholderName: "Full name", q10PlaceholderEmail: "Email", q10PlaceholderSocial: "Social media (optional)",
-                successMsg: "Thank you for sharing!<br>An email has been sent to",
-                knowMoreTitle: "Get to know us", modalConcept: "Concept", modalSurvey: "Survey", modalArt: "Art", modalAbout: "About Us",
-                error404: "404", errorMsg: "The servers might be out or we are working on the website at the moment. Please try again later.", goHome: "Go to Homepage"
-            },
-            pt: {
-                participate: "Participar", knowMore: "Saber Mais", returnHome: "Voltar ao Início", returnBtn: "Voltar", nextBtn: "Próximo", submitBtn: "Enviar", startBtn: "Começar", choosePictures: "Escolher fotos",
-                indexDelaText: "A INDÚSTRIA DO TABACO CRESCEU A PARTIR DAS RAÍZES MAIS SUJAS: APROPRIAÇÃO, COLONIZAÇÃO, SAQUE, ESCRAVIDÃO, EXPLORAÇÃO, MONOPÓLIO, MANIPULAÇÃO E MENTIRAS CONTÍNUAS.",
-                indexSonoText: "Ajude-nos a criar arte e a sensibilizar para este negócio maligno partilhando a sua história.",
-                cookieBannerText: "Utilizamos cookies para analisar o tráfego do site e otimizar a sua experiência. Ao aceitar, consente a nossa utilização dos dados conforme descrito na nossa", cookiePrivacyLink: "Política de Privacidade", cookieRefuse: "Recusar", cookieAccept: "Aceitar",
-                privacyTitle: "Política de Privacidade e RGPD",
-                surveySlide1: "Queremos compreender a sua relação com o tabaco ou a nicotina. Partilhe a sua história mais interessante para inspirar a nossa criação artística. Por exemplo, fale-nos da sua primeira vez a fumar, de uma memória ligada ao tabaco ou à nicotina, ou até de uma mensagem para alguém que ama.",
-                surveySlide2: "Este questionário rápido levará menos de 5 minutos para as perguntas padrão, mas encorajamos que demore o seu tempo e partilhe sentimentos que nos inspirem. Todos os participantes serão mantidos informados sobre o nosso progresso e alguns serão convidados para entrevistas adicionais.",
-                surveySlide3: "No final deste questionário, terá a escolha de participar ativamente no nosso projeto ou permanecer anónimo. Todas as informações partilhadas serão protegidas pela legislação do RGPD. Saiba mais na nossa política de privacidade", privacyPageWord: "página",
-                q1Label: "Sinta-se à vontade para partilhar a sua história:", q1Sub: "Pode partilhar algumas fotos para enriquecer a sua história.", q1Placeholder: "Escreva aqui",
-                q2Label: "Gostaria de permanecer anónimo ou participar ativamente no nosso projeto de arte?", q2Opt1: "Participar ativamente", q2Opt2: "Permanecer anónimo",
-                q3Label: "Por favor, fale-nos dos seus hábitos de fumar ou de nicotina e do seu plano para deixar, se tiver algum.",
-                q4Label: "Mesmo que tenha escolhido manter a sua história anónima, gostaríamos de o conhecer melhor. Fale-nos um pouco sobre si:", q4Sub: "Qual é a sua relação com produtos de tabaco ou nicotina?", q4Opt0: "Selecione uma opção", q4Opt1: "Fumador", q4Opt2: "Não Fumador", q4Opt3: "Ex-Fumador", q4Opt4: "Nicotina",
-                q5Label: "Com quais destes produtos já experimentou?", q5Opt1: "Cigarros Industriais", q5Opt2: "Tabaco de enrolar", q5Opt3: "Vapes (cigarros eletrónicos)", q5Opt4: "Tabaco Aquecido", q5Opt5: "Sacos de Nicotina", q5Opt6: "Outro", q5OtherPlaceholder: "Por favor especifique",
-                q6Label: "Com que idade começou?", q6Min: "menos de 10", q6Max: "66+",
-                q7Label: "Quais destas pessoas são fumadoras no seu círculo?", q7Opt1: "Mãe", q7Opt2: "Pai", q7Opt3: "Filho(a)", q7Opt4: "Irmãos", q7Opt5: "Parceiro(a)", q7Opt6: "Amigos", q7Opt7: "Ninguém",
-                q8Label: "Quão forte é o seu desejo de fumar quando acorda?", q8Min: "Nenhum", q8Max: "Muito forte",
-                q9LabelGender: "Género", q9Gender0: "Selecione o seu género", q9Gender1: "Feminino", q9Gender2: "Masculino", q9Gender3: "Não binário", q9LabelAge: "Idade", q9AgeMin: "menos de 16", q9AgeMax: "66+",
-                q10Label: "Quem é você?", q10PlaceholderName: "Nome completo", q10PlaceholderEmail: "Email", q10PlaceholderSocial: "Redes sociais (opcional)",
-                successMsg: "Obrigado por partilhar!<br>Foi enviado um email para",
-                knowMoreTitle: "Conheça-nos", modalConcept: "Conceito", modalSurvey: "Questionário", modalArt: "Arte", modalAbout: "Sobre Nós",
-                error404: "404", errorMsg: "Os servidores podem estar indisponíveis ou estamos a trabalhar no site neste momento. Por favor, tente novamente mais tarde.", goHome: "Ir para a Página Inicial"
-            },
-            fr: {
-                participate: "Participer", knowMore: "En Savoir Plus", returnHome: "Retour à l'Accueil", returnBtn: "Retour", nextBtn: "Suivant", submitBtn: "Envoyer", startBtn: "Commencer", choosePictures: "Choisir des photos",
-                indexDelaText: "L'INDUSTRIE DU TABAC A GRANDI À PARTIR DES RACINES LES PLUS SALES : APPROPRIATION, COLONISATION, PILLAGE, ESCLAVAGE, EXPLOITATION, MONOPOLE, MANIPULATION ET MENSONGES CONTINUS.",
-                indexSonoText: "Aidez-nous à créer de l'art et à sensibiliser à ce commerce maléfique en partageant votre histoire.",
-                cookieBannerText: "Nous utilisons des cookies pour analyser le trafic du site et optimiser votre expérience. En acceptant, vous consentez à notre utilisation des données comme décrit dans notre", cookiePrivacyLink: "Politique de Confidentialité", cookieRefuse: "Refuser", cookieAccept: "Accepter",
-                privacyTitle: "Politique de Confidentialité et RGPD",
-                surveySlide1: "Nous voulons comprendre votre relation avec le tabac ou la nicotine. Partagez votre histoire la plus intéressante pour inspirer notre création artistique. Par exemple, parlez-nous de votre première fois que vous avez fumé, d'un souvenir lié au tabac ou à la nicotine, ou même d'un message pour une personne que vous aimez.",
-                surveySlide2: "Ce rapide sondage vous prendra moins de 5 minutes pour les questions standard, mais nous vous encourageons à prendre votre temps et à partager des sentiments qui nous inspireront. Tous les participants au sondage seront tenus informés de nos progrès et certains seront invités à des entretiens plus approfondis.",
-                surveySlide3: "À la fin de ce sondage, vous aurez le choix de participer activement à notre projet ou de rester anonyme. Toutes les informations partagées seront protégées par la législation RGPD. En savoir plus sur notre politique de confidentialité", privacyPageWord: "page",
-                q1Label: "N'hésitez pas à partager votre histoire :", q1Sub: "Vous pouvez partager des photos pour enrichir votre histoire.", q1Placeholder: "Écrivez ici",
-                q2Label: "Souhaitez-vous rester anonyme ou participer activement à notre projet artistique ?", q2Opt1: "Participer activement", q2Opt2: "Rester anonyme",
-                q3Label: "Parlez-nous de vos habitudes de consommation de tabac ou de nicotine et de votre plan pour arrêter, le cas échéant.",
-                q4Label: "Même si vous avez choisi de garder votre histoire anonyme, nous aimerions mieux vous connaître. Parlez-nous un peu de vous :", q4Sub: "Quelle est votre relation avec les produits du tabac ou de la nicotine ?", q4Opt0: "Sélectionnez une option", q4Opt1: "Fumeur", q4Opt2: "Non-fumeur", q4Opt3: "Ex-fumeur", q4Opt4: "Nicotine",
-                q5Label: "Avec lesquels de ces produits avez-vous expérimenté ?", q5Opt1: "Cigarettes Industrielles", q5Opt2: "Tabac à rouler", q5Opt3: "Vapes (cigarettes électroniques)", q5Opt4: "Tabac Chauffer", q5Opt5: "Sachets de Nicotine", q5Opt6: "Autre", q5OtherPlaceholder: "Veuillez préciser",
-                q6Label: "À quel âge avez-vous commencé ?", q6Min: "moins de 10", q6Max: "66+",
-                q7Label: "Lesquelles de ces personnes sont fumeuses dans votre entourage ?", q7Opt1: "Mère", q7Opt2: "Père", q7Opt3: "Fils/Fille", q7Opt4: "Frères et sœurs", q7Opt5: "Partenaire", q7Opt6: "Amis", q7Opt7: "Personne",
-                q8Label: "Quelle est l'intensité de votre envie de fumer au réveil ?", q8Min: "Aucune", q8Max: "Très forte",
-                q9LabelGender: "Genre", q9Gender0: "Sélectionnez votre genre", q9Gender1: "Féminin", q9Gender2: "Masculin", q9Gender3: "Non-binaire", q9LabelAge: "Âge", q9AgeMin: "moins de 16", q9AgeMax: "66+",
-                q10Label: "Qui êtes-vous ?", q10PlaceholderName: "Nom complet", q10PlaceholderEmail: "Email", q10PlaceholderSocial: "Réseaux sociaux (facultatif)",
-                successMsg: "Merci d'avoir partagé !<br>Un email a été envoyé à",
-                knowMoreTitle: "Apprenez à nous connaître", modalConcept: "Concept", modalSurvey: "Sondage", modalArt: "Art", modalAbout: "À Propos de Nous",
-                error404: "404", errorMsg: "Les serveurs sont peut-être hors ligne ou nous travaillons sur le site en ce moment. Veuillez réessayer plus tard.", goHome: "Aller à la page d'accueil"
-            }
-        };
-
-        function setLanguage(lang) {
-            localStorage.setItem('selectedLanguage', lang);
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (translations[lang] && translations[lang][key]) {
-                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
-                        el.placeholder = translations[lang][key];
-                    } else {
-                        el.innerHTML = translations[lang][key];
-                    }
-                }
-            });
-            const selectors = document.querySelectorAll('.lang-selector');
-            selectors.forEach(sel => sel.value = lang);
-        }
-
-        function initLanguage() {
-            const savedLang = localStorage.getItem('selectedLanguage') || 'en';
-            const selectors = document.querySelectorAll('.lang-selector');
-            selectors.forEach(sel => sel.value = savedLang);
-            setLanguage(savedLang);
-        }
-
-        document.addEventListener('DOMContentLoaded', initLanguage);
-    </script>
-
-    <script>
         document.addEventListener('DOMContentLoaded', function() {
             var video = document.getElementById('bg-video');
             var hero = document.getElementById('hero');
@@ -427,6 +296,7 @@
             video.playbackRate = 0.5;
             video.play();
 
+            // Check if user already made a choice
             if (!sessionStorage.getItem('bfwe_cookie_choice')) {
                 banner.classList.add('show');
             } else {
